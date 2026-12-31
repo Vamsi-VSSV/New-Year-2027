@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy New Year My Dear Pandu</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -30,7 +30,7 @@
     .page {
       display: none;
       position: relative;
-      z-index: 2;
+      z-index: 10;
       width: 100%;
       max-width: 850px;
       padding: 2rem 1.5rem;
@@ -38,7 +38,12 @@
       animation: fadeIn 0.8s ease forwards;
     }
 
-    .page.active { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .page.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(18px); }
@@ -56,6 +61,8 @@
       border: none;
       border-radius: 50px;
       cursor: pointer;
+      position: relative;
+      z-index: 20;
       box-shadow: 0 0 20px rgba(255, 42, 133, 0.75), 0 0 45px rgba(255, 123, 0, 0.45);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
       animation: pulseGlow 2s infinite;
@@ -64,6 +71,7 @@
       transform: scale(1.06);
       box-shadow: 0 0 30px rgba(255, 42, 133, 1), 0 0 65px rgba(255, 123, 0, 0.8);
     }
+    .glow-btn:disabled { opacity: 0.9; cursor: wait; }
     .next-btn {
       margin-top: 2rem;
       padding: 0.85rem 2rem;
@@ -174,6 +182,158 @@
       margin-top: 1.5rem;
       text-align: right;
     }
+
+    /* =====================================================================
+       PAGE 6: GRAND FINALE MASTERPIECE
+       ===================================================================== */
+    .finale-card {
+      position: relative;
+      width: 100%;
+      max-width: 740px;
+      padding: 3.5rem 2rem 3rem;
+      border-radius: 36px;
+      background: radial-gradient(circle at top, rgba(72, 18, 86, 0.9) 0%, rgba(20, 6, 34, 0.95) 60%, rgba(10, 4, 20, 0.98) 100%);
+      backdrop-filter: blur(22px);
+      border: 2px solid rgba(255, 215, 0, 0.65);
+      box-shadow:
+        0 0 55px rgba(255, 42, 133, 0.4),
+        0 0 110px rgba(255, 215, 0, 0.22),
+        inset 0 0 50px rgba(255, 215, 0, 0.14);
+      overflow: hidden;
+    }
+
+    /* Rotating golden light halo */
+    .finale-card::before {
+      content: "";
+      position: absolute;
+      inset: -60%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0%,
+        rgba(255, 215, 0, 0.16) 12%,
+        transparent 25%,
+        rgba(255, 42, 133, 0.18) 50%,
+        transparent 65%,
+        rgba(255, 215, 0, 0.12) 85%,
+        transparent 100%
+      );
+      animation: rotateHalo 14s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes rotateHalo { 100% { transform: rotate(360deg); } }
+
+    .finale-inner { position: relative; z-index: 2; }
+
+    .finale-badge {
+      display: inline-block;
+      padding: 0.4rem 1.4rem;
+      border-radius: 50px;
+      background: linear-gradient(90deg, rgba(255, 215, 0, 0.18), rgba(255, 42, 133, 0.22));
+      border: 1px solid rgba(255, 215, 0, 0.6);
+      color: #ffe27a;
+      font-size: 0.85rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 0 18px rgba(255, 215, 0, 0.25);
+    }
+
+    .finale-heart {
+      font-size: 3.4rem;
+      margin-bottom: 0.3rem;
+      animation: heartBeat 1.25s ease-in-out infinite;
+    }
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 12px rgba(255, 42, 133, 0.9)); }
+      50% { transform: scale(1.2); filter: drop-shadow(0 0 30px rgba(255, 215, 0, 1)); }
+    }
+
+    .i9you-text {
+      font-family: 'Great Vibes', 'Dancing Script', cursive;
+      font-size: clamp(3.8rem, 10vw, 5.8rem);
+      font-weight: 400;
+      line-height: 1.15;
+      background: linear-gradient(90deg, #ffd700, #ff69b4, #fff6c2, #ff2a85, #ffd700);
+      background-size: 260% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 4s linear infinite;
+      margin: 0.2rem 0 1.4rem;
+      filter: drop-shadow(0 0 26px rgba(255, 105, 180, 0.55));
+    }
+    @keyframes shimmer { to { background-position: 260% center; } }
+
+    .divider-line {
+      width: 180px;
+      height: 2px;
+      margin: 0 auto 2rem;
+      background: linear-gradient(90deg, transparent, #ffd700, #ff69b4, #ffd700, transparent);
+    }
+
+    /* 6-card luxury time grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 2.2rem;
+    }
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-box {
+      padding: 1.25rem 0.8rem;
+      border-radius: 20px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4), inset 0 0 16px rgba(255, 215, 0, 0.06);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .stat-box:hover {
+      transform: translateY(-6px) scale(1.03);
+      border-color: #ffd700;
+    }
+    .stat-num {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 3.6vw, 2rem);
+      font-weight: 700;
+      color: #ffd700;
+      text-shadow: 0 0 18px rgba(255, 215, 0, 0.65);
+      line-height: 1.15;
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #f6ebff;
+      margin-top: 0.35rem;
+    }
+
+    /* Every Day / Every night / every time */
+    .always-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 1.8rem;
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      color: #ffd6e8;
+      text-shadow: 0 0 14px rgba(255, 105, 180, 0.45);
+    }
+
+    /* I LOVE YOU PANDU finale glow */
+    .final-love {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: 3px;
+      background: linear-gradient(90deg, #fff6c2, #ffd700, #ff69b4, #ffd700, #fff6c2);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 3.5s linear infinite;
+      filter: drop-shadow(0 0 22px rgba(255, 215, 0, 0.65));
+      padding-top: 0.6rem;
+    }
   </style>
 </head>
 <body>
@@ -184,14 +344,14 @@
   <section id="page-1" class="page active">
     <p style="letter-spacing: 3px; text-transform: uppercase; color: #ffb3d1; margin-bottom: 1rem;">A Special Surprise Awaits</p>
     <h1 style="font-family: 'Cinzel', serif; font-size: 2.2rem; margin-bottom: 2rem;">Ready for the New Year?</h1>
-    <button id="enter-btn" class="glow-btn">✨ Click Here to Enter ✨</button>
+    <button id="enter-btn" type="button" class="glow-btn" onclick="startExperience()">✨ Click Here to Enter ✨</button>
   </section>
 
   <!-- PAGE 2: Flowers + Greeting -->
   <section id="page-2" class="page">
     <h1 class="ny-title">HAPPY NEW YEAR<br>MY DEAR PANDU</h1>
     <p class="subtitle">May this new year bloom with endless happiness, laughter, and beautiful moments together.</p>
-    <button class="glow-btn next-btn" onclick="goToPage(3)">Click Next →</button>
+    <button type="button" class="glow-btn next-btn" onclick="goToPage(3)">Click Next →</button>
   </section>
 
   <!-- PAGE 3: Dedicated Song -->
@@ -202,14 +362,14 @@
       <p style="color: #d8cfea; font-size: 0.95rem; margin-top: 0.4rem;">Press play and listen with your heart</p>
       <audio id="bg-audio" controls></audio>
     </div>
-    <button class="glow-btn next-btn" onclick="goToPage(4)">Click Next →</button>
+    <button type="button" class="glow-btn next-btn" onclick="goToPage(4)">Click Next →</button>
   </section>
 
   <!-- PAGE 4: Photo Memories -->
   <section id="page-4" class="page">
     <h2 style="font-family: 'Cinzel', serif; font-size: 2rem; color: #ffd700;">Our Beautiful Memories</h2>
     <div id="photo-grid" class="photo-grid"></div>
-    <button class="glow-btn next-btn" onclick="goToPage(5)">Click Next →</button>
+    <button type="button" class="glow-btn next-btn" onclick="goToPage(5)">Click Next →</button>
   </section>
 
   <!-- PAGE 5: Personal Letter -->
@@ -219,7 +379,56 @@
       <div id="letter-content" class="letter-body"></div>
       <div id="letter-signature" class="letter-sign"></div>
     </div>
-    <button class="glow-btn next-btn" onclick="goToPage(1)">↻ Replay Surprise</button>
+    <button type="button" class="glow-btn next-btn" onclick="goToPage(6)">One Last Special Note →</button>
+  </section>
+
+  <!-- PAGE 6: Grand Finale Masterpiece -->
+  <section id="page-6" class="page">
+    <div class="finale-card">
+      <div class="finale-inner">
+        <div class="finale-badge">✨ Note ✨</div>
+        <div class="finale-heart">💖</div>
+        <h1 class="i9you-text">I 9 You!</h1>
+        <div class="divider-line"></div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-num">1</div>
+            <div class="stat-label">Year</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">12</div>
+            <div class="stat-label">Months</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">365</div>
+            <div class="stat-label">Days</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">8760</div>
+            <div class="stat-label">Hours</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">525600</div>
+            <div class="stat-label">Mins</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">31536000</div>
+            <div class="stat-label">Secs</div>
+          </div>
+        </div>
+
+        <div class="always-lines">
+          <span>Every Day</span>
+          <span>Every night</span>
+          <span>every time</span>
+        </div>
+
+        <div class="divider-line"></div>
+        <div class="final-love">I LOVE YOU PANDU</div>
+      </div>
+    </div>
+    <button type="button" class="glow-btn next-btn" onclick="goToPage(1)">↻ Replay Surprise</button>
   </section>
 
   <script>
@@ -259,38 +468,51 @@ Pandu ❤️`,
     };
     // =========================================================================
 
-    // Populate Page 3, 4, 5 from SITE_DATA
-    document.getElementById("song-title").textContent = SITE_DATA.songTitle;
-    const audioEl = document.getElementById("bg-audio");
-    const vinylEl = document.getElementById("vinyl-disc");
-    audioEl.src = SITE_DATA.audioFile;
-    audioEl.addEventListener("play", () => vinylEl.classList.add("playing"));
-    audioEl.addEventListener("pause", () => vinylEl.classList.remove("playing"));
+    let particles = [];
+    let mode = "idle"; // "fireworks" | "flowers" | "hearts"
+    let experienceStarted = false;
+    let canvas, ctx;
 
-    const photoGrid = document.getElementById("photo-grid");
-    SITE_DATA.photos.forEach(item => {
-      const card = document.createElement("div");
-      card.className = "polaroid";
-      card.innerHTML = `<img src="${item.src}" alt="${item.caption}"><p>${item.caption}</p>`;
-      photoGrid.appendChild(card);
+    document.addEventListener("DOMContentLoaded", () => {
+      try {
+        document.getElementById("song-title").textContent = SITE_DATA.songTitle;
+        const audioEl = document.getElementById("bg-audio");
+        const vinylEl = document.getElementById("vinyl-disc");
+        audioEl.src = SITE_DATA.audioFile;
+        audioEl.addEventListener("play", () => vinylEl.classList.add("playing"));
+        audioEl.addEventListener("pause", () => vinylEl.classList.remove("playing"));
+
+        const photoGrid = document.getElementById("photo-grid");
+        SITE_DATA.photos.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "polaroid";
+          card.innerHTML = `<img src="${item.src}" alt="${item.caption}"><p>${item.caption}</p>`;
+          photoGrid.appendChild(card);
+        });
+
+        document.getElementById("letter-greeting").textContent = SITE_DATA.letterGreeting;
+        document.getElementById("letter-content").textContent = SITE_DATA.letterBody;
+        document.getElementById("letter-signature").textContent = SITE_DATA.letterSignature;
+      } catch (err) {
+        console.error("Error loading SITE_DATA:", err);
+      }
+
+      try {
+        canvas = document.getElementById("fx-canvas");
+        ctx = canvas.getContext("2d");
+        resize();
+        window.addEventListener("resize", resize);
+        requestAnimationFrame(animate);
+      } catch (err) {
+        console.error("Canvas init error:", err);
+      }
     });
 
-    document.getElementById("letter-greeting").textContent = SITE_DATA.letterGreeting;
-    document.getElementById("letter-content").textContent = SITE_DATA.letterBody;
-    document.getElementById("letter-signature").textContent = SITE_DATA.letterSignature;
-
-    // Canvas Animation Engine (Firecrackers on Page 1 -> Flowers on Page 2+)
-    const canvas = document.getElementById("fx-canvas");
-    const ctx = canvas.getContext("2d");
-    let particles = [];
-    let mode = "idle"; // "fireworks" | "flowers"
-
     function resize() {
+      if (!canvas) return;
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     }
-    window.addEventListener("resize", resize);
-    resize();
 
     function spawnFirework(x, y) {
       const colors = ["#ff2a85", "#ffd700", "#00f0ff", "#ff7b00", "#a855f7", "#ffffff"];
@@ -324,19 +546,32 @@ Pandu ❤️`,
       });
     }
 
+    function spawnHeartSparkle() {
+      const icons = ["💖", "✨", "💛", "❤️", "🌟", "🌹"];
+      particles.push({
+        type: "heart",
+        x: Math.random() * canvas.width,
+        y: canvas.height + 30,
+        vx: (Math.random() - 0.5) * 1.2,
+        vy: -(Math.random() * 2.2 + 1.2),
+        char: icons[Math.floor(Math.random() * icons.length)],
+        size: Math.random() * 14 + 16
+      });
+    }
+
     function animate() {
+      if (!ctx || !canvas) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      if (mode === "flowers" && Math.random() < 0.25) {
-        spawnFlower();
-      }
+      if (mode === "flowers" && Math.random() < 0.25) spawnFlower();
+      if (mode === "hearts" && Math.random() < 0.35) spawnHeartSparkle();
 
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         if (p.type === "spark") {
           p.x += p.vx;
           p.y += p.vy;
-          p.vy += 0.06; // gravity
+          p.vy += 0.06;
           p.alpha -= 0.015;
           if (p.alpha <= 0) { particles.splice(i, 1); continue; }
           ctx.save();
@@ -357,16 +592,25 @@ Pandu ❤️`,
           ctx.font = `${p.size}px serif`;
           ctx.fillText(p.char, -p.size / 2, p.size / 2);
           ctx.restore();
+        } else if (p.type === "heart") {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -40) { particles.splice(i, 1); continue; }
+          ctx.save();
+          ctx.font = `${p.size}px serif`;
+          ctx.fillText(p.char, p.x, p.y);
+          ctx.restore();
         }
       }
       requestAnimationFrame(animate);
     }
-    animate();
 
-    // Synthesized Firecracker Sound Effect
     function playBlastSound() {
       try {
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        const audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
         const bufferSize = audioCtx.sampleRate * 0.4;
         const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
         const data = buffer.getChannelData(0);
@@ -381,7 +625,7 @@ Pandu ❤️`,
         filter.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.4);
 
         const gain = audioCtx.createGain();
-        gain.gain.setValueAtTime(0.6, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.5, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
 
         noise.connect(filter);
@@ -391,42 +635,59 @@ Pandu ❤️`,
       } catch (e) {}
     }
 
-    // Page Navigation
     function goToPage(num) {
       document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-      document.getElementById(`page-${num}`).classList.add("active");
+      const target = document.getElementById(`page-${num}`);
+      if (target) target.classList.add("active");
       if (num === 2) mode = "flowers";
-      if (num === 1) { mode = "idle"; particles = []; }
+      if (num === 6) {
+        particles = [];
+        mode = "hearts";
+      }
+      if (num === 1) {
+        mode = "idle";
+        particles = [];
+        experienceStarted = false;
+      }
     }
 
-    // Page 1 Enter Button -> Multi-Burst Firecrackers -> Page 2
-    document.getElementById("enter-btn").addEventListener("click", () => {
+    function startExperience() {
+      if (experienceStarted) return;
+      experienceStarted = true;
+
       const btn = document.getElementById("enter-btn");
-      btn.disabled = true;
-      btn.textContent = "🎆 Happy New Year! 🎆";
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "🎆 Happy New Year! 🎆";
+      }
+
       mode = "fireworks";
+      const w = window.innerWidth || 800;
+      const h = window.innerHeight || 600;
 
       const bursts = [
-        [canvas.width * 0.5, canvas.height * 0.4],
-        [canvas.width * 0.25, canvas.height * 0.3],
-        [canvas.width * 0.75, canvas.height * 0.35],
-        [canvas.width * 0.4, canvas.height * 0.25],
-        [canvas.width * 0.6, canvas.height * 0.28]
+        [w * 0.5, h * 0.4],
+        [w * 0.25, h * 0.3],
+        [w * 0.75, h * 0.35],
+        [w * 0.4, h * 0.25],
+        [w * 0.6, h * 0.28]
       ];
 
       bursts.forEach((pos, idx) => {
         setTimeout(() => {
           spawnFirework(pos[0], pos[1]);
           playBlastSound();
-        }, idx * 320);
+        }, idx * 300);
       });
 
       setTimeout(() => {
-        btn.disabled = false;
-        btn.textContent = "✨ Click Here to Enter ✨";
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "✨ Click Here to Enter ✨";
+        }
         goToPage(2);
-      }, 2200);
-    });
+      }, 2100);
+    }
   </script>
 </body>
 </html>
