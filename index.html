@@ -32,7 +32,7 @@
       position: relative;
       z-index: 10;
       width: 100%;
-      max-width: 850px;
+      max-width: 900px;
       padding: 2rem 1.5rem;
       text-align: center;
       animation: fadeIn 0.8s ease forwards;
@@ -83,6 +83,35 @@
       50% { box-shadow: 0 0 35px rgba(255, 42, 133, 1), 0 0 70px rgba(255, 123, 0, 0.85); }
     }
 
+    /* Page 1 Rocket Burst Message */
+    #rocket-msg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      padding: 1.5rem;
+    }
+    .rocket-msg {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      font-weight: 700;
+      text-align: center;
+      background: linear-gradient(90deg, #fff5b7, #ffd700, #ff69b4, #ffd700);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 22px rgba(255, 105, 180, 0.75));
+      opacity: 0;
+      transform: scale(0.7);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .rocket-msg.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
     /* Page 2 Greeting */
     .ny-title {
       font-family: 'Cinzel', serif;
@@ -121,35 +150,143 @@
     @keyframes spin { 100% { transform: rotate(360deg); } }
     audio { width: 100%; margin-top: 1rem; border-radius: 30px; }
 
-    /* Page 4 Photo Gallery */
-    .photo-grid {
+    /* =====================================================================
+       PAGE 4: ENVELOPE PHOTO REVEALS (ONE AFTER ONE)
+       ===================================================================== */
+    .env-hint {
+      color: #ffd6e8;
+      font-size: 0.95rem;
+      margin-top: 0.5rem;
+      margin-bottom: 2rem;
+    }
+    .envelope-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2.8rem 1.8rem;
       width: 100%;
-      margin-top: 1.5rem;
+      padding-top: 2rem;
     }
-    .polaroid {
-      background: #fff;
-      padding: 10px 10px 26px;
+    .env-slot {
+      opacity: 0;
+      transform: translateY(26px) scale(0.92);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .env-slot.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .envelope {
+      position: relative;
+      width: 240px;
+      height: 170px;
+      background: #c93b6f;
       border-radius: 8px;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.5);
-      transition: transform 0.3s ease;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
       cursor: pointer;
+      perspective: 800px;
+      transition: transform 0.3s ease;
     }
-    .polaroid:hover { transform: translateY(-6px) rotate(1.5deg); }
-    .polaroid img {
+    .envelope:hover {
+      transform: translateY(-4px);
+    }
+    /* Envelope pocket (front) */
+    .env-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .env-pocket::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      border-left: 120px solid #e05285;
+      border-right: 120px solid #e05285;
+      border-top: 85px solid transparent;
+      border-bottom: 85px solid #eb6b99;
+    }
+    /* Envelope top flap */
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 120px solid transparent;
+      border-right: 120px solid transparent;
+      border-top: 98px solid #b52d5f;
+      transform-origin: top center;
+      transition: transform 0.7s ease;
+      z-index: 5;
+    }
+    .envelope.open .env-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+    /* Wax seal button */
+    .env-seal {
+      position: absolute;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffe27a, #d49b00);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      z-index: 6;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .envelope.open .env-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.4);
+      pointer-events: none;
+    }
+    /* Hidden polaroid photo inside envelope */
+    .env-photo {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 10px;
+      background: #fff;
+      padding: 8px 8px 22px;
+      border-radius: 6px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      z-index: 2;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), z-index 0.1s ease 0.35s;
+    }
+    .env-photo img {
       width: 100%;
-      height: 220px;
+      height: 135px;
       object-fit: cover;
-      border-radius: 4px;
+      border-radius: 3px;
       display: block;
     }
-    .polaroid p {
+    .env-photo p {
       color: #222;
       font-family: 'Dancing Script', cursive;
-      font-size: 1.25rem;
-      margin-top: 8px;
+      font-size: 1.15rem;
+      margin-top: 6px;
+    }
+    .envelope.open .env-photo {
+      transform: translateY(-108px) scale(1.06);
+      z-index: 7;
+    }
+    .env-label {
+      margin-top: 0.8rem;
+      font-size: 0.85rem;
+      color: #ffe27a;
+      letter-spacing: 1px;
     }
 
     /* Page 5 Letter */
@@ -183,9 +320,7 @@
       text-align: right;
     }
 
-    /* =====================================================================
-       PAGE 6: GRAND FINALE MASTERPIECE
-       ===================================================================== */
+    /* Page 6 Grand Finale */
     .finale-card {
       position: relative;
       width: 100%;
@@ -201,8 +336,6 @@
         inset 0 0 50px rgba(255, 215, 0, 0.14);
       overflow: hidden;
     }
-
-    /* Rotating golden light halo */
     .finale-card::before {
       content: "";
       position: absolute;
@@ -221,9 +354,7 @@
       pointer-events: none;
     }
     @keyframes rotateHalo { 100% { transform: rotate(360deg); } }
-
     .finale-inner { position: relative; z-index: 2; }
-
     .finale-badge {
       display: inline-block;
       padding: 0.4rem 1.4rem;
@@ -235,9 +366,7 @@
       letter-spacing: 4px;
       text-transform: uppercase;
       margin-bottom: 1.2rem;
-      box-shadow: 0 0 18px rgba(255, 215, 0, 0.25);
     }
-
     .finale-heart {
       font-size: 3.4rem;
       margin-bottom: 0.3rem;
@@ -247,7 +376,6 @@
       0%, 100% { transform: scale(1); filter: drop-shadow(0 0 12px rgba(255, 42, 133, 0.9)); }
       50% { transform: scale(1.2); filter: drop-shadow(0 0 30px rgba(255, 215, 0, 1)); }
     }
-
     .i9you-text {
       font-family: 'Great Vibes', 'Dancing Script', cursive;
       font-size: clamp(3.8rem, 10vw, 5.8rem);
@@ -262,15 +390,12 @@
       filter: drop-shadow(0 0 26px rgba(255, 105, 180, 0.55));
     }
     @keyframes shimmer { to { background-position: 260% center; } }
-
     .divider-line {
       width: 180px;
       height: 2px;
       margin: 0 auto 2rem;
       background: linear-gradient(90deg, transparent, #ffd700, #ff69b4, #ffd700, transparent);
     }
-
-    /* 6-card luxury time grid */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -285,20 +410,16 @@
       border-radius: 20px;
       background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
       border: 1px solid rgba(255, 215, 0, 0.4);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4), inset 0 0 16px rgba(255, 215, 0, 0.06);
-      transition: transform 0.3s ease, border-color 0.3s ease;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease;
     }
-    .stat-box:hover {
-      transform: translateY(-6px) scale(1.03);
-      border-color: #ffd700;
-    }
+    .stat-box:hover { transform: translateY(-6px) scale(1.03); }
     .stat-num {
       font-family: 'Cinzel', serif;
       font-size: clamp(1.5rem, 3.6vw, 2rem);
       font-weight: 700;
       color: #ffd700;
       text-shadow: 0 0 18px rgba(255, 215, 0, 0.65);
-      line-height: 1.15;
     }
     .stat-label {
       font-size: 0.85rem;
@@ -307,8 +428,6 @@
       color: #f6ebff;
       margin-top: 0.35rem;
     }
-
-    /* Every Day / Every night / every time */
     .always-lines {
       display: flex;
       flex-direction: column;
@@ -317,10 +436,7 @@
       font-family: 'Dancing Script', cursive;
       font-size: clamp(1.5rem, 3.5vw, 2rem);
       color: #ffd6e8;
-      text-shadow: 0 0 14px rgba(255, 105, 180, 0.45);
     }
-
-    /* I LOVE YOU PANDU finale glow */
     .final-love {
       font-family: 'Cinzel', serif;
       font-size: clamp(1.8rem, 5vw, 2.8rem);
@@ -331,8 +447,6 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       animation: shimmer 3.5s linear infinite;
-      filter: drop-shadow(0 0 22px rgba(255, 215, 0, 0.65));
-      padding-top: 0.6rem;
     }
   </style>
 </head>
@@ -340,10 +454,15 @@
 
   <canvas id="fx-canvas"></canvas>
 
-  <!-- PAGE 1: Entrance + Firecracker Blast -->
+  <!-- Sky message overlay for the 3 rockets on Page 1 -->
+  <div id="rocket-msg-overlay">
+    <div id="rocket-msg" class="rocket-msg"></div>
+  </div>
+
+  <!-- PAGE 1: Entrance + 3 Sequential Firecracker Rockets -->
   <section id="page-1" class="page active">
-    <p style="letter-spacing: 3px; text-transform: uppercase; color: #ffb3d1; margin-bottom: 1rem;">A Special Surprise Awaits</p>
-    <h1 style="font-family: 'Cinzel', serif; font-size: 2.2rem; margin-bottom: 2rem;">Ready for the New Year?</h1>
+    <p id="p1-kicker" style="letter-spacing: 3px; text-transform: uppercase; color: #ffb3d1; margin-bottom: 1rem;">A Special Surprise Awaits</p>
+    <h1 id="p1-heading" style="font-family: 'Cinzel', serif; font-size: 2.2rem; margin-bottom: 2rem;">Ready for the New Year?</h1>
     <button id="enter-btn" type="button" class="glow-btn" onclick="startExperience()">✨ Click Here to Enter ✨</button>
   </section>
 
@@ -365,10 +484,11 @@
     <button type="button" class="glow-btn next-btn" onclick="goToPage(4)">Click Next →</button>
   </section>
 
-  <!-- PAGE 4: Photo Memories -->
+  <!-- PAGE 4: Envelope Photo Memories -->
   <section id="page-4" class="page">
     <h2 style="font-family: 'Cinzel', serif; font-size: 2rem; color: #ffd700;">Our Beautiful Memories</h2>
-    <div id="photo-grid" class="photo-grid"></div>
+    <p class="env-hint">Tap each envelope to open your surprise photo 💌</p>
+    <div id="photo-grid" class="envelope-grid"></div>
     <button type="button" class="glow-btn next-btn" onclick="goToPage(5)">Click Next →</button>
   </section>
 
@@ -390,40 +510,19 @@
         <div class="finale-heart">💖</div>
         <h1 class="i9you-text">I 9 You!</h1>
         <div class="divider-line"></div>
-
         <div class="stats-grid">
-          <div class="stat-box">
-            <div class="stat-num">1</div>
-            <div class="stat-label">Year</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num">12</div>
-            <div class="stat-label">Months</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num">365</div>
-            <div class="stat-label">Days</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num">8760</div>
-            <div class="stat-label">Hours</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num">525600</div>
-            <div class="stat-label">Mins</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num">31536000</div>
-            <div class="stat-label">Secs</div>
-          </div>
+          <div class="stat-box"><div class="stat-num">1</div><div class="stat-label">Year</div></div>
+          <div class="stat-box"><div class="stat-num">12</div><div class="stat-label">Months</div></div>
+          <div class="stat-box"><div class="stat-num">365</div><div class="stat-label">Days</div></div>
+          <div class="stat-box"><div class="stat-num">8760</div><div class="stat-label">Hours</div></div>
+          <div class="stat-box"><div class="stat-num">525600</div><div class="stat-label">Mins</div></div>
+          <div class="stat-box"><div class="stat-num">31536000</div><div class="stat-label">Secs</div></div>
         </div>
-
         <div class="always-lines">
           <span>Every Day</span>
           <span>Every night</span>
           <span>every time</span>
         </div>
-
         <div class="divider-line"></div>
         <div class="final-love">I LOVE YOU PANDU</div>
       </div>
@@ -433,11 +532,17 @@
 
   <script>
     // =========================================================================
-    // EDIT YOUR SONG, PHOTOS, AND LETTER RIGHT HERE ("BACKEND" CONFIGURATION)
+    // EDIT YOUR SONG, PHOTOS, ROCKET MESSAGES, AND LETTER RIGHT HERE
     // =========================================================================
     const SITE_DATA = {
+      rocketMessages: [
+        "✨ You Are My Everything ✨",
+        "💖 Thank You For Every Smile 💖",
+        "🎆 Welcome To Our New Year, Pandu! 🎆"
+      ],
+
       songTitle: "Our Special Song",
-      audioFile: "./song.mp3", // Make sure song.mp3 is in the same folder
+      audioFile: "./song.mp3",
 
       photos: [
         { src: "./photo1.jpeg", caption: "Favorite Smile" },
@@ -469,6 +574,7 @@ Pandu ❤️`,
     // =========================================================================
 
     let particles = [];
+    let rockets = [];
     let mode = "idle"; // "fireworks" | "flowers" | "hearts"
     let experienceStarted = false;
     let canvas, ctx;
@@ -482,12 +588,25 @@ Pandu ❤️`,
         audioEl.addEventListener("play", () => vinylEl.classList.add("playing"));
         audioEl.addEventListener("pause", () => vinylEl.classList.remove("playing"));
 
+        // Build envelopes for Page 4
         const photoGrid = document.getElementById("photo-grid");
-        SITE_DATA.photos.forEach(item => {
-          const card = document.createElement("div");
-          card.className = "polaroid";
-          card.innerHTML = `<img src="${item.src}" alt="${item.caption}"><p>${item.caption}</p>`;
-          photoGrid.appendChild(card);
+        photoGrid.innerHTML = "";
+        SITE_DATA.photos.forEach((item, idx) => {
+          const slot = document.createElement("div");
+          slot.className = "env-slot";
+          slot.innerHTML = `
+            <div class="envelope" onclick="this.classList.toggle('open')">
+              <div class="env-photo">
+                <img src="${item.src}" alt="${item.caption}">
+                <p>${item.caption}</p>
+              </div>
+              <div class="env-pocket"></div>
+              <div class="env-flap"></div>
+              <div class="env-seal">💌</div>
+            </div>
+            <div class="env-label">Memory #${idx + 1} — Tap to Open</div>
+          `;
+          photoGrid.appendChild(slot);
         });
 
         document.getElementById("letter-greeting").textContent = SITE_DATA.letterGreeting;
@@ -514,11 +633,22 @@ Pandu ❤️`,
       canvas.height = window.innerHeight;
     }
 
+    function launchRocket(startX, targetY, color, onExplode) {
+      rockets.push({
+        x: startX,
+        y: canvas.height + 10,
+        targetY,
+        vy: -11,
+        color,
+        onExplode
+      });
+    }
+
     function spawnFirework(x, y) {
       const colors = ["#ff2a85", "#ffd700", "#00f0ff", "#ff7b00", "#a855f7", "#ffffff"];
-      for (let i = 0; i < 85; i++) {
-        const angle = (Math.PI * 2 * i) / 85;
-        const speed = Math.random() * 6 + 2;
+      for (let i = 0; i < 95; i++) {
+        const angle = (Math.PI * 2 * i) / 95;
+        const speed = Math.random() * 6.5 + 2;
         particles.push({
           type: "spark",
           x, y,
@@ -562,6 +692,41 @@ Pandu ❤️`,
     function animate() {
       if (!ctx || !canvas) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Update & draw rising rockets
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.y += r.vy;
+
+        // Glowing rocket head
+        ctx.save();
+        ctx.fillStyle = r.color;
+        ctx.shadowBlur = 18;
+        ctx.shadowColor = r.color;
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Spark tail
+        particles.push({
+          type: "spark",
+          x: r.x + (Math.random() - 0.5) * 4,
+          y: r.y + 4,
+          vx: (Math.random() - 0.5) * 1.2,
+          vy: Math.random() * 2 + 1,
+          alpha: 0.9,
+          color: "#ffd700",
+          size: Math.random() * 2.5 + 1.5
+        });
+
+        if (r.y <= r.targetY) {
+          spawnFirework(r.x, r.y);
+          playBlastSound();
+          if (r.onExplode) r.onExplode();
+          rockets.splice(i, 1);
+        }
+      }
 
       if (mode === "flowers" && Math.random() < 0.25) spawnFlower();
       if (mode === "hearts" && Math.random() < 0.35) spawnHeartSparkle();
@@ -635,11 +800,72 @@ Pandu ❤️`,
       } catch (e) {}
     }
 
+    function showRocketMessage(text, duration, done) {
+      const msgEl = document.getElementById("rocket-msg");
+      msgEl.textContent = text;
+      msgEl.classList.add("show");
+      setTimeout(() => {
+        msgEl.classList.remove("show");
+        setTimeout(() => { if (done) done(); }, 350);
+      }, duration);
+    }
+
+    function runRocketSequence(index) {
+      const w = canvas.width || window.innerWidth;
+      const h = canvas.height || window.innerHeight;
+      const plans = [
+        { x: w * 0.28, targetY: h * 0.34, color: "#ffd700" },
+        { x: w * 0.72, targetY: h * 0.30, color: "#ff2a85" },
+        { x: w * 0.50, targetY: h * 0.26, color: "#00f0ff" }
+      ];
+
+      if (index >= plans.length) {
+        goToPage(2);
+        return;
+      }
+
+      const plan = plans[index];
+      launchRocket(plan.x, plan.targetY, plan.color, () => {
+        const msg = SITE_DATA.rocketMessages[index] || "✨ Happy New Year! ✨";
+        showRocketMessage(msg, 1300, () => {
+          runRocketSequence(index + 1);
+        });
+      });
+    }
+
+    function startExperience() {
+      if (experienceStarted) return;
+      experienceStarted = true;
+
+      document.getElementById("p1-kicker").style.visibility = "hidden";
+      document.getElementById("p1-heading").style.visibility = "hidden";
+      document.getElementById("enter-btn").style.visibility = "hidden";
+
+      mode = "fireworks";
+      runRocketSequence(0);
+    }
+
+    function revealEnvelopesOneByOne() {
+      const slots = document.querySelectorAll(".env-slot");
+      slots.forEach(s => {
+        s.classList.remove("visible");
+        const env = s.querySelector(".envelope");
+        if (env) env.classList.remove("open");
+      });
+      slots.forEach((slot, idx) => {
+        setTimeout(() => {
+          slot.classList.add("visible");
+        }, idx * 700 + 250);
+      });
+    }
+
     function goToPage(num) {
       document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
       const target = document.getElementById(`page-${num}`);
       if (target) target.classList.add("active");
+
       if (num === 2) mode = "flowers";
+      if (num === 4) revealEnvelopesOneByOne();
       if (num === 6) {
         particles = [];
         mode = "hearts";
@@ -647,46 +873,13 @@ Pandu ❤️`,
       if (num === 1) {
         mode = "idle";
         particles = [];
+        rockets = [];
         experienceStarted = false;
+        document.getElementById("p1-kicker").style.visibility = "visible";
+        document.getElementById("p1-heading").style.visibility = "visible";
+        document.getElementById("enter-btn").style.visibility = "visible";
+        document.getElementById("rocket-msg").classList.remove("show");
       }
-    }
-
-    function startExperience() {
-      if (experienceStarted) return;
-      experienceStarted = true;
-
-      const btn = document.getElementById("enter-btn");
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = "🎆 Happy New Year! 🎆";
-      }
-
-      mode = "fireworks";
-      const w = window.innerWidth || 800;
-      const h = window.innerHeight || 600;
-
-      const bursts = [
-        [w * 0.5, h * 0.4],
-        [w * 0.25, h * 0.3],
-        [w * 0.75, h * 0.35],
-        [w * 0.4, h * 0.25],
-        [w * 0.6, h * 0.28]
-      ];
-
-      bursts.forEach((pos, idx) => {
-        setTimeout(() => {
-          spawnFirework(pos[0], pos[1]);
-          playBlastSound();
-        }, idx * 300);
-      });
-
-      setTimeout(() => {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = "✨ Click Here to Enter ✨";
-        }
-        goToPage(2);
-      }, 2100);
     }
   </script>
 </body>
