@@ -21,9 +21,9 @@
 
     body.finale-bg {
       background:
-        radial-gradient(circle at 18% 18%, rgba(255, 110, 165, 0.24) 0%, transparent 45%),
-        radial-gradient(circle at 82% 24%, rgba(245, 203, 108, 0.22) 0%, transparent 42%),
-        radial-gradient(circle at 50% 90%, rgba(196, 82, 148, 0.22) 0%, transparent 52%),
+        radial-gradient(circle at 20% 20%, rgba(255, 110, 165, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 80% 25%, rgba(245, 203, 108, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(196, 82, 148, 0.24) 0%, transparent 52%),
         linear-gradient(165deg, #160618 0%, #2b0a26 48%, #0e0412 100%);
     }
 
@@ -41,7 +41,7 @@
       position: relative;
       z-index: 10;
       width: 100%;
-      max-width: 900px;
+      max-width: 960px;
       padding: 2rem 1.5rem;
       text-align: center;
       animation: fadeIn 0.8s ease forwards;
@@ -80,7 +80,6 @@
       transform: scale(1.06);
       box-shadow: 0 0 30px rgba(255, 42, 133, 1), 0 0 65px rgba(255, 123, 0, 0.8);
     }
-    .glow-btn:disabled { opacity: 0.9; cursor: wait; }
     .next-btn {
       margin-top: 2rem;
       padding: 0.85rem 2rem;
@@ -93,52 +92,79 @@
     }
 
     /* =====================================================================
-       PAGE 1: VISIBLE LAUNCHPAD WITH 3 REALISTIC ROCKETS
+       PAGE 1: REALISTIC VISIBLE LAUNCHPAD & 3 ROCKETS
        ===================================================================== */
     #launchpad {
       position: fixed;
-      bottom: 24px;
+      bottom: 0;
       left: 0;
       right: 0;
+      height: 180px;
       z-index: 12;
       display: none;
       justify-content: center;
-      gap: clamp(3rem, 12vw, 9rem);
+      align-items: flex-end;
+      gap: clamp(3.2rem, 12vw, 9.5rem);
+      padding-bottom: 18px;
       pointer-events: none;
     }
     #launchpad.visible { display: flex; }
+
+    /* Wooden stand / bottle base */
+    #launchpad::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 22px;
+      background: linear-gradient(180deg, #1b1228 0%, #090510 100%);
+      border-top: 1px solid rgba(255, 215, 0, 0.18);
+    }
 
     .rocket-unit {
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      transition: transform 1.05s cubic-bezier(0.32, 0.0, 0.67, 1.0), opacity 0.25s ease;
+      transform-origin: center bottom;
+      transition: transform 0.9s cubic-bezier(0.32, 0.0, 0.67, 1.0), opacity 0.2s ease;
     }
-    .rocket-unit.launching { transform: translateY(-72vh); }
-    .rocket-unit.exploded { opacity: 0; }
+    .rocket-unit.lighting {
+      animation: ignitionShake 0.1s infinite alternate;
+    }
+    @keyframes ignitionShake {
+      from { transform: translateX(-1px) rotate(-0.8deg); }
+      to { transform: translateX(1px) rotate(0.8deg); }
+    }
+    .rocket-unit.launched {
+      opacity: 0;
+    }
 
     .rocket-cone {
       width: 0;
       height: 0;
-      border-left: 16px solid transparent;
-      border-right: 16px solid transparent;
-      border-bottom: 30px solid #ff2a85;
-      filter: drop-shadow(0 0 6px rgba(255, 42, 133, 0.6));
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-bottom: 28px solid #d91c5c;
+      filter: drop-shadow(0 0 6px rgba(255, 42, 133, 0.55));
     }
     .rocket-body {
-      width: 26px;
-      height: 58px;
-      background: linear-gradient(90deg, #ffd700 0%, #fff6c2 45%, #e6a800 100%);
-      border-radius: 3px;
+      width: 24px;
+      height: 54px;
+      background: repeating-linear-gradient(
+        -35deg,
+        #ffe082,
+        #ffe082 7px,
+        #e65100 7px,
+        #e65100 13px
+      );
+      border-radius: 2px;
       position: relative;
-      box-shadow: 0 0 12px rgba(255, 215, 0, 0.35);
+      box-shadow: inset -4px 0 6px rgba(0, 0, 0, 0.35), 0 0 10px rgba(255, 193, 7, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: #8b0038;
     }
     .rocket-body::before,
     .rocket-body::after {
@@ -147,49 +173,36 @@
       bottom: 2px;
       width: 0;
       height: 0;
-      border-bottom: 20px solid #ff2a85;
+      border-bottom: 18px solid #d91c5c;
     }
-    .rocket-body::before { left: -10px; border-left: 10px solid transparent; }
-    .rocket-body::after { right: -10px; border-right: 10px solid transparent; }
+    .rocket-body::before { left: -9px; border-left: 9px solid transparent; }
+    .rocket-body::after { right: -9px; border-right: 9px solid transparent; }
     .rocket-stick {
       width: 4px;
-      height: 62px;
-      background: linear-gradient(180deg, #8b5a2b, #5c3a1a);
+      height: 60px;
+      background: linear-gradient(180deg, #9c6b3b, #4a2e14);
+      border-radius: 2px;
     }
-    .rocket-fuse {
+    .rocket-fuse-glow {
       position: absolute;
-      bottom: 4px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #fff 0%, #ffd700 45%, #ff4500 80%, transparent 100%);
-      opacity: 0;
-      box-shadow: 0 0 18px #ffae00, 0 0 32px #ff4500;
-    }
-    .rocket-unit.lighting .rocket-fuse {
-      opacity: 1;
-      animation: fuseFlicker 0.12s infinite alternate;
-    }
-    @keyframes fuseFlicker {
-      from { transform: translateX(-50%) scale(0.85); }
-      to { transform: translateX(-50%) scale(1.35); }
-    }
-    .rocket-flame {
-      position: absolute;
-      bottom: 32px;
+      bottom: 48px;
       left: 50%;
       transform: translateX(-50%);
       width: 18px;
-      height: 0;
-      border-radius: 50% 50% 20% 20%;
-      background: linear-gradient(180deg, #ffffff 0%, #ffd700 35%, #ff5500 75%, transparent 100%);
-      filter: blur(1px) drop-shadow(0 8px 16px #ff6600);
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 0%, #ffea00 40%, #ff5722 75%, transparent 100%);
       opacity: 0;
-      transition: height 0.15s ease, opacity 0.15s ease;
+      box-shadow: 0 0 24px #ff9800, 0 0 42px #ff3d00;
     }
-    .rocket-unit.launching .rocket-flame { height: 58px; opacity: 1; }
+    .rocket-unit.lighting .rocket-fuse-glow {
+      opacity: 1;
+      animation: fuseFlicker 0.08s infinite alternate;
+    }
+    @keyframes fuseFlicker {
+      from { transform: translateX(-50%) scale(0.8); }
+      to { transform: translateX(-50%) scale(1.45); }
+    }
 
     /* Rocket Sky Message Overlay */
     #rocket-msg-overlay {
@@ -210,7 +223,7 @@
       background: linear-gradient(90deg, #fff5b7, #ffd700, #ff69b4, #ffd700);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 22px rgba(255, 105, 180, 0.75));
+      filter: drop-shadow(0 0 24px rgba(255, 105, 180, 0.8));
       opacity: 0;
       transform: scale(0.7);
       transition: opacity 0.45s ease, transform 0.45s ease;
@@ -429,227 +442,269 @@
     .letter-sign { font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: #b8295a; margin-top: 1.5rem; text-align: right; }
 
     /* =====================================================================
-       PAGE 6: ULTRA-ELEGANT ROSE-GOLD & VELVET KEEPSAKE FINALE
+       PAGE 6: INTERACTIVE 3D FOLDABLE GREETING CARD
        ===================================================================== */
-    .finale-card {
+    .card-hint {
+      color: #fbe5a8;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.6px;
+    }
+
+    .greeting-scene {
+      width: 100%;
+      max-width: 820px;
+      perspective: 2200px;
+      display: flex;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    .greeting-card {
       position: relative;
       width: 100%;
       max-width: 780px;
-      padding: 4rem 2.5rem 3.5rem;
-      border-radius: 40px;
-      background:
-        radial-gradient(ellipse at top center, rgba(255, 224, 150, 0.14) 0%, transparent 45%),
-        radial-gradient(ellipse at bottom center, rgba(255, 110, 165, 0.12) 0%, transparent 48%),
-        linear-gradient(160deg, rgba(46, 13, 44, 0.88) 0%, rgba(22, 6, 26, 0.94) 55%, rgba(12, 3, 18, 0.98) 100%);
-      backdrop-filter: blur(26px);
-      border: 1.5px solid rgba(245, 208, 125, 0.72);
-      box-shadow:
-        0 30px 90px rgba(0, 0, 0, 0.65),
-        0 0 70px rgba(255, 95, 158, 0.24),
-        0 0 110px rgba(245, 203, 108, 0.16),
-        inset 0 0 60px rgba(245, 203, 108, 0.1);
-      overflow: hidden;
-    }
-
-    /* Delicate double inner frame */
-    .finale-card::after {
-      content: "";
-      position: absolute;
-      inset: 14px;
-      border-radius: 28px;
-      border: 1px solid rgba(245, 212, 138, 0.36);
-      box-shadow: inset 0 0 0 4px rgba(18, 4, 22, 0.35), inset 0 0 0 5px rgba(255, 160, 200, 0.16);
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    /* Slow ambient golden halo */
-    .finale-card::before {
-      content: "";
-      position: absolute;
-      inset: -65%;
-      background: conic-gradient(
-        from 0deg,
-        transparent 0%,
-        rgba(245, 208, 125, 0.14) 10%,
-        transparent 24%,
-        rgba(255, 120, 175, 0.14) 50%,
-        transparent 68%,
-        rgba(245, 208, 125, 0.1) 86%,
-        transparent 100%
-      );
-      animation: rotateHalo 20s linear infinite;
-      pointer-events: none;
-    }
-    @keyframes rotateHalo { 100% { transform: rotate(360deg); } }
-
-    .corner-flourish {
-      position: absolute;
-      font-size: 1.15rem;
-      color: rgba(245, 212, 138, 0.8);
-      z-index: 3;
-      pointer-events: none;
-      text-shadow: 0 0 12px rgba(245, 212, 138, 0.55);
-    }
-    .cf-tl { top: 24px; left: 26px; }
-    .cf-tr { top: 24px; right: 26px; }
-    .cf-bl { bottom: 24px; left: 26px; }
-    .cf-br { bottom: 24px; right: 26px; }
-
-    .finale-inner { position: relative; z-index: 4; }
-
-    .finale-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.42rem 1.7rem;
-      border-radius: 50px;
-      background: linear-gradient(90deg, rgba(245, 208, 125, 0.14), rgba(255, 110, 165, 0.18), rgba(245, 208, 125, 0.14));
-      border: 1px solid rgba(245, 212, 138, 0.6);
-      color: #fbe5a8;
-      font-family: 'Cinzel', serif;
-      font-size: 0.78rem;
-      letter-spacing: 4.5px;
-      text-transform: uppercase;
-      margin-bottom: 1.3rem;
-      box-shadow: 0 0 22px rgba(245, 208, 125, 0.18);
-    }
-
-    .finale-heart {
-      font-size: 3.4rem;
-      margin-bottom: 0.3rem;
-      animation: softPulse 1.8s ease-in-out infinite;
-    }
-    @keyframes softPulse {
-      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 12px rgba(255, 110, 165, 0.75)); }
-      50% { transform: scale(1.16); filter: drop-shadow(0 0 28px rgba(245, 208, 125, 0.95)); }
-    }
-
-    .i9you-text {
-      font-family: 'Great Vibes', 'Dancing Script', cursive;
-      font-size: clamp(4.2rem, 11vw, 6.4rem);
-      font-weight: 400;
-      line-height: 1.1;
-      background: linear-gradient(90deg, #f5d07d, #ff99c2, #fff7d6, #ff6fa8, #f5d07d);
-      background-size: 260% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: shimmer 5s linear infinite;
-      margin: 0.15rem 0 0.6rem;
-      filter: drop-shadow(0 0 28px rgba(255, 130, 185, 0.45));
-    }
-    @keyframes shimmer { to { background-position: 260% center; } }
-
-    .devotion-vow {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: clamp(1.15rem, 2.6vw, 1.4rem);
-      color: #f4dfeb;
-      max-width: 520px;
-      margin: 0 auto 1.7rem;
-      line-height: 1.6;
-      letter-spacing: 0.4px;
-      opacity: 0.95;
-    }
-
-    .divider-ornament {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.9rem;
-      margin: 0 auto 2rem;
-      width: 100%;
-      max-width: 280px;
-    }
-    .divider-ornament span.line {
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(245, 212, 138, 0.8), transparent);
-    }
-    .divider-ornament span.gem {
-      color: #f5d07d;
-      font-size: 0.85rem;
-      text-shadow: 0 0 10px rgba(245, 208, 125, 0.7);
-    }
-
-    .stats-grid {
+      min-height: 500px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.05rem;
-      margin-bottom: 2.3rem;
-    }
-    @media (max-width: 600px) {
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    .stat-box {
-      padding: 1.4rem 0.9rem;
-      border-radius: 22px;
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(245, 208, 125, 0.04));
-      border: 1px solid rgba(245, 212, 138, 0.4);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
-    }
-    .stat-box:hover {
-      transform: translateY(-6px);
-      border-color: rgba(245, 212, 138, 0.9);
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.48), 0 0 24px rgba(245, 208, 125, 0.22);
-    }
-    .stat-num {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.5rem, 3.6vw, 2.1rem);
-      font-weight: 600;
-      color: #f8dfa0;
-      text-shadow: 0 0 18px rgba(245, 208, 125, 0.55);
-      letter-spacing: 1px;
-    }
-    .stat-label {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 0.98rem;
-      letter-spacing: 2.8px;
-      text-transform: uppercase;
-      color: #f5e6f0;
-      margin-top: 0.3rem;
+      grid-template-columns: 1fr 1fr;
+      border-radius: 18px;
+      box-shadow:
+        0 35px 80px rgba(0, 0, 0, 0.65),
+        0 0 60px rgba(255, 110, 165, 0.25);
+      transform-style: preserve-3d;
+      cursor: pointer;
     }
 
-    .always-lines {
+    @media (max-width: 680px) {
+      .greeting-card {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .card-spine { display: none; }
+      .card-cover { display: none !important; }
+      .greeting-card.open .card-inside-left,
+      .greeting-card.open .card-inside-right { opacity: 1; }
+    }
+
+    /* Fold crease in the center */
+    .card-spine {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 24px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, rgba(110, 62, 74, 0.2) 0%, rgba(70, 32, 42, 0.32) 50%, rgba(110, 62, 74, 0.2) 100%);
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    /* Cream textured inside pages */
+    .card-inside {
+      padding: 2.6rem 2rem;
+      background:
+        radial-gradient(circle at top left, rgba(255, 226, 204, 0.55) 0%, transparent 55%),
+        linear-gradient(180deg, #fffdf8 0%, #f8efe2 100%);
+      color: #3c1e26;
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
-      margin-bottom: 1.9rem;
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: clamp(1.5rem, 3.4vw, 2rem);
-      color: #f9d8e8;
-      letter-spacing: 1px;
-      text-shadow: 0 0 18px rgba(255, 130, 185, 0.35);
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border: 1px solid #e6cfa8;
+    }
+    .card-inside-left {
+      border-radius: 18px 0 0 18px;
+      border-right: none;
+    }
+    .card-inside-right {
+      border-radius: 0 18px 18px 0;
+      border-left: none;
+    }
+    .inside-frame {
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(196, 138, 92, 0.45);
+      border-radius: 10px;
+      pointer-events: none;
     }
 
-    .final-love-banner {
-      display: inline-block;
-      padding: 0.95rem 2.4rem;
-      border-radius: 50px;
-      background: linear-gradient(90deg, rgba(255, 95, 158, 0.18), rgba(245, 208, 125, 0.16), rgba(255, 95, 158, 0.18));
-      border: 1px solid rgba(245, 212, 138, 0.65);
-      box-shadow: 0 0 36px rgba(255, 95, 158, 0.28), inset 0 0 22px rgba(245, 208, 125, 0.12);
+    /* Front Cover (swings open on click) */
+    .card-cover {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      border-radius: 18px;
+      transform-origin: left center;
+      transition: transform 1.15s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.6s ease 0.55s;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255, 215, 120, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 75% 80%, rgba(255, 105, 160, 0.22) 0%, transparent 45%),
+        linear-gradient(145deg, #4b0d2c 0%, #2b061d 55%, #1a0312 100%);
+      border: 2px solid #e5b963;
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.65),
+        inset 0 0 40px rgba(245, 208, 125, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem;
+      backface-visibility: hidden;
     }
-    .final-love {
+    .card-cover::after {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(245, 212, 138, 0.5);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+    .greeting-card.open .card-cover {
+      transform: rotateY(-165deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cover-ribbon {
       font-family: 'Cinzel', serif;
-      font-size: clamp(1.55rem, 4.4vw, 2.45rem);
-      font-weight: 700;
-      letter-spacing: 3.5px;
-      background: linear-gradient(90deg, #fff5d1, #f5d07d, #ff99c2, #f5d07d, #fff5d1);
+      font-size: 0.78rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #f8dfa0;
+      margin-bottom: 1rem;
+    }
+    .cover-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3rem, 7vw, 4.4rem);
+      background: linear-gradient(90deg, #f5d07d, #ffb3d1, #fff6cf, #f5d07d);
       background-size: 240% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: shimmer 4s linear infinite;
+      animation: shimmer 4.5s linear infinite;
+      margin-bottom: 1.5rem;
+      line-height: 1.15;
+    }
+    .cover-seal {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffe49c 0%, #d49b27 65%, #9c680b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: #4b0d2c;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 24px rgba(245, 208, 125, 0.45);
+      animation: softPulse 1.8s ease-in-out infinite;
+    }
+    .cover-cta {
+      margin-top: 1.4rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: #ffdce9;
+      letter-spacing: 1px;
     }
 
-    .forever-signoff {
-      margin-top: 1.4rem;
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    @keyframes shimmer { to { background-position: 240% center; } }
+
+    /* Inside Left Styling */
+    .inside-tag {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: #a64a6c;
+      margin-bottom: 0.6rem;
+    }
+    .inside-heart {
+      font-size: 2.8rem;
+      margin-bottom: 0.3rem;
+      filter: drop-shadow(0 4px 10px rgba(217, 28, 92, 0.3));
+    }
+    .inside-i9you {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3.4rem, 7vw, 4.6rem);
+      color: #a31c4c;
+      line-height: 1.05;
+      margin-bottom: 0.8rem;
+    }
+    .inside-vow {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.65;
+      color: #5a323e;
+      max-width: 280px;
+      margin-bottom: 1.2rem;
+    }
+    .inside-ornament {
+      color: #c99446;
+      font-size: 1.1rem;
+      letter-spacing: 8px;
+    }
+
+    /* Inside Right Styling */
+    .mini-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.7rem;
+      width: 100%;
+      max-width: 300px;
+      margin-bottom: 1.2rem;
+    }
+    .mini-stat {
+      padding: 0.7rem 0.5rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(196, 138, 92, 0.38);
+      box-shadow: 0 4px 12px rgba(90, 40, 50, 0.08);
+    }
+    .mini-stat-num {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #8f1d45;
+      line-height: 1.1;
+    }
+    .mini-stat-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.82rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #704954;
+      margin-top: 0.15rem;
+    }
+    .inside-always {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: #6b2940;
+      line-height: 1.4;
+      margin-bottom: 1rem;
+    }
+    .inside-final-love {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #9e1947;
+      padding: 0.5rem 1.2rem;
+      border-top: 1px solid rgba(196, 138, 92, 0.6);
+      border-bottom: 1px solid rgba(196, 138, 92, 0.6);
+    }
+    .inside-signoff {
+      margin-top: 0.8rem;
       font-family: 'Dancing Script', cursive;
-      font-size: 1.35rem;
-      color: rgba(248, 223, 160, 0.85);
-      letter-spacing: 0.8px;
+      font-size: 1.2rem;
+      color: #8a4b5d;
     }
   </style>
 </head>
@@ -661,24 +716,21 @@
   <div id="launchpad">
     <div id="rocket-0" class="rocket-unit">
       <div class="rocket-cone"></div>
-      <div class="rocket-body">1</div>
-      <div class="rocket-flame"></div>
+      <div class="rocket-body"></div>
       <div class="rocket-stick"></div>
-      <div class="rocket-fuse"></div>
+      <div class="rocket-fuse-glow"></div>
     </div>
     <div id="rocket-1" class="rocket-unit">
       <div class="rocket-cone"></div>
-      <div class="rocket-body">2</div>
-      <div class="rocket-flame"></div>
+      <div class="rocket-body"></div>
       <div class="rocket-stick"></div>
-      <div class="rocket-fuse"></div>
+      <div class="rocket-fuse-glow"></div>
     </div>
     <div id="rocket-2" class="rocket-unit">
       <div class="rocket-cone"></div>
-      <div class="rocket-body">3</div>
-      <div class="rocket-flame"></div>
+      <div class="rocket-body"></div>
       <div class="rocket-stick"></div>
-      <div class="rocket-fuse"></div>
+      <div class="rocket-fuse-glow"></div>
     </div>
   </div>
 
@@ -687,7 +739,7 @@
     <div id="rocket-msg" class="rocket-msg"></div>
   </div>
 
-  <!-- PAGE 1: Entrance + 3 Visible Rockets -->
+  <!-- PAGE 1: Entrance + 3 Natural Rockets -->
   <section id="page-1" class="page active">
     <p id="p1-kicker" style="letter-spacing: 3px; text-transform: uppercase; color: #ffb3d1; margin-bottom: 1rem;">A Special Surprise Awaits</p>
     <h1 id="p1-heading" style="font-family: 'Cinzel', serif; font-size: 2.2rem; margin-bottom: 2rem;">Ready for the New Year?</h1>
@@ -733,51 +785,59 @@
       <div id="letter-content" class="letter-body"></div>
       <div id="letter-signature" class="letter-sign"></div>
     </div>
-    <button type="button" class="glow-btn next-btn" onclick="goToPage(6)">One Last Special Note →</button>
+    <button type="button" class="glow-btn next-btn" onclick="goToPage(6)">Open Your Greeting Card →</button>
   </section>
 
-  <!-- PAGE 6: Ultra-Elegant Grand Finale Keepsake -->
+  <!-- PAGE 6: Interactive 3D Foldable Greeting Card -->
   <section id="page-6" class="page">
-    <div class="finale-card">
-      <span class="corner-flourish cf-tl">❦</span>
-      <span class="corner-flourish cf-tr">❦</span>
-      <span class="corner-flourish cf-bl">❦</span>
-      <span class="corner-flourish cf-br">❦</span>
-      <div class="finale-inner">
-        <div class="finale-badge">✦ Forever Note ✦</div>
-        <div class="finale-heart">💖</div>
-        <h1 class="i9you-text">I 9 You!</h1>
-        <p class="devotion-vow">“In every heartbeat, in every lifetime, my heart chooses only you — today, tomorrow, and for all the years yet to come.”</p>
+    <p id="card-hint" class="card-hint">Tap the greeting card to open it 💌</p>
 
-        <div class="divider-ornament">
-          <span class="line"></span><span class="gem">✦</span><span class="line"></span>
+    <div class="greeting-scene">
+      <div id="greeting-card" class="greeting-card" onclick="toggleGreetingCard()">
+        <div class="card-spine"></div>
+
+        <!-- Front Cover -->
+        <div class="card-cover">
+          <div class="cover-ribbon">✦ Happy New Year ✦</div>
+          <div class="cover-title">For My Dearest<br>Pandu</div>
+          <div class="cover-seal">♥</div>
+          <div class="cover-cta">Tap to Open Your Card</div>
         </div>
 
-        <div class="stats-grid">
-          <div class="stat-box"><div class="stat-num">1</div><div class="stat-label">Year</div></div>
-          <div class="stat-box"><div class="stat-num">12</div><div class="stat-label">Months</div></div>
-          <div class="stat-box"><div class="stat-num">365</div><div class="stat-label">Days</div></div>
-          <div class="stat-box"><div class="stat-num">8760</div><div class="stat-label">Hours</div></div>
-          <div class="stat-box"><div class="stat-num">525600</div><div class="stat-label">Mins</div></div>
-          <div class="stat-box"><div class="stat-num">31536000</div><div class="stat-label">Secs</div></div>
+        <!-- Inside Left Page -->
+        <div class="card-inside card-inside-left">
+          <div class="inside-frame"></div>
+          <div class="inside-tag">With All My Heart</div>
+          <div class="inside-heart">💖</div>
+          <div class="inside-i9you">I 9 You!</div>
+          <p class="inside-vow">“In every heartbeat, in every lifetime, my heart chooses only you — today, tomorrow, and for all the years yet to come.”</p>
+          <div class="inside-ornament">❦ ✦ ❦</div>
         </div>
 
-        <div class="always-lines">
-          <span>Every Day</span>
-          <span>Every night</span>
-          <span>every time</span>
-        </div>
+        <!-- Inside Right Page -->
+        <div class="card-inside card-inside-right">
+          <div class="inside-frame"></div>
+          <div class="mini-stats-grid">
+            <div class="mini-stat"><div class="mini-stat-num">1</div><div class="mini-stat-label">Year</div></div>
+            <div class="mini-stat"><div class="mini-stat-num">12</div><div class="mini-stat-label">Months</div></div>
+            <div class="mini-stat"><div class="mini-stat-num">365</div><div class="mini-stat-label">Days</div></div>
+            <div class="mini-stat"><div class="mini-stat-num">8760</div><div class="mini-stat-label">Hours</div></div>
+            <div class="mini-stat"><div class="mini-stat-num">525600</div><div class="mini-stat-label">Mins</div></div>
+            <div class="mini-stat"><div class="mini-stat-num">31536000</div><div class="mini-stat-label">Secs</div></div>
+          </div>
 
-        <div class="divider-ornament">
-          <span class="line"></span><span class="gem">♥</span><span class="line"></span>
-        </div>
+          <div class="inside-always">
+            Every Day<br>
+            Every night<br>
+            every time
+          </div>
 
-        <div class="final-love-banner">
-          <div class="final-love">I LOVE YOU PANDU</div>
+          <div class="inside-final-love">I LOVE YOU PANDU</div>
+          <div class="inside-signoff">Yours forever &amp; always ❤️</div>
         </div>
-        <div class="forever-signoff">Yours forever &amp; always, with all my heart ❤️</div>
       </div>
     </div>
+
     <button type="button" class="glow-btn next-btn" onclick="goToPage(1)">↻ Replay Surprise</button>
   </section>
 
@@ -825,6 +885,7 @@ Pandu ❤️`,
     // =========================================================================
 
     let particles = [];
+    let flyingRockets = [];
     let mode = "idle";
     let experienceStarted = false;
     let currentEnvIndex = 0;
@@ -858,6 +919,14 @@ Pandu ❤️`,
         console.error("Canvas init error:", err);
       }
     });
+
+    function toggleGreetingCard() {
+      const card = document.getElementById("greeting-card");
+      card.classList.toggle("open");
+      document.getElementById("card-hint").textContent = card.classList.contains("open")
+        ? "Tap the card anytime to close or admire it again 💖"
+        : "Tap the greeting card to open it 💌";
+    }
 
     function buildEnvelopeDeck() {
       const stage = document.getElementById("env-stage");
@@ -937,19 +1006,58 @@ Pandu ❤️`,
       canvas.height = window.innerHeight;
     }
 
+    // Natural physics-based rising rocket with curved arc, smoke trail, and embers
+    function launchNaturalRocket(startX, startY, targetY, driftX, onExplode) {
+      flyingRockets.push({
+        x: startX,
+        y: startY,
+        vx: driftX,
+        vy: -10.5 - Math.random() * 1.5,
+        targetY,
+        onExplode
+      });
+    }
+
     function spawnFirework(x, y) {
-      const colors = ["#ff2a85", "#ffd700", "#00f0ff", "#ff7b00", "#a855f7", "#ffffff"];
-      for (let i = 0; i < 100; i++) {
-        const angle = (Math.PI * 2 * i) / 100;
-        const speed = Math.random() * 6.5 + 2;
+      const palettes = [
+        ["#ffd700", "#fff4b8", "#ff9800", "#ff5722"],
+        ["#ff2a85", "#ff85b3", "#ffffff", "#ffd700"],
+        ["#00f0ff", "#a855f7", "#ffe27a", "#ffffff"]
+      ];
+      const colors = palettes[Math.floor(Math.random() * palettes.length)];
+
+      // Outer starburst
+      for (let i = 0; i < 110; i++) {
+        const angle = (Math.PI * 2 * i) / 110 + (Math.random() - 0.5) * 0.08;
+        const speed = Math.random() * 6.5 + 1.8;
         particles.push({
           type: "spark",
           x, y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           alpha: 1,
+          decay: 0.011 + Math.random() * 0.008,
+          gravity: 0.075,
+          drag: 0.982,
           color: colors[Math.floor(Math.random() * colors.length)],
-          size: Math.random() * 3 + 2
+          size: Math.random() * 2.8 + 1.6
+        });
+      }
+      // Inner glittering core
+      for (let i = 0; i < 40; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 2.8 + 0.6;
+        particles.push({
+          type: "spark",
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: 0.016,
+          gravity: 0.05,
+          drag: 0.97,
+          color: "#ffffff",
+          size: Math.random() * 2 + 1
         });
       }
     }
@@ -990,6 +1098,9 @@ Pandu ❤️`,
         vx: (Math.random() - 0.5) * 0.3,
         vy: -(Math.random() * 0.45 + 0.15),
         alpha: 0.85,
+        decay: 0.006,
+        gravity: 0,
+        drag: 1,
         color: Math.random() > 0.45 ? "#f5d07d" : "#ff99c2",
         size: Math.random() * 2.2 + 0.8
       });
@@ -999,23 +1110,88 @@ Pandu ❤️`,
       if (!ctx || !canvas) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+      // Update natural rising rockets
+      for (let i = flyingRockets.length - 1; i >= 0; i--) {
+        const r = flyingRockets[i];
+        r.x += r.vx;
+        r.y += r.vy;
+        r.vy += 0.11; // natural gravity slowing the ascent
+
+        // Glowing rocket head
+        ctx.save();
+        ctx.fillStyle = "#fff7d1";
+        ctx.shadowBlur = 18;
+        ctx.shadowColor = "#ff9800";
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Trailing ember sparks & smoke puffs
+        for (let t = 0; t < 3; t++) {
+          particles.push({
+            type: "spark",
+            x: r.x + (Math.random() - 0.5) * 4,
+            y: r.y + 4,
+            vx: (Math.random() - 0.5) * 1.1,
+            vy: Math.random() * 1.6 + 0.8,
+            alpha: 0.85,
+            decay: 0.032,
+            gravity: 0.03,
+            drag: 0.96,
+            color: t === 0 ? "#ffd700" : "#ff7043",
+            size: Math.random() * 2.4 + 1.2
+          });
+        }
+        particles.push({
+          type: "smoke",
+          x: r.x + (Math.random() - 0.5) * 6,
+          y: r.y + 8,
+          vx: (Math.random() - 0.5) * 0.6,
+          vy: 0.4,
+          alpha: 0.28,
+          size: Math.random() * 6 + 5
+        });
+
+        if (r.y <= r.targetY || r.vy >= -1.2) {
+          spawnFirework(r.x, r.y);
+          playBlastSound();
+          if (r.onExplode) r.onExplode();
+          flyingRockets.splice(i, 1);
+        }
+      }
+
       if (mode === "flowers" && Math.random() < 0.25) spawnFlower();
       if (mode === "hearts") {
-        if (Math.random() < 0.18) spawnHeartSparkle();
-        if (Math.random() < 0.32) spawnStardust();
+        if (Math.random() < 0.16) spawnHeartSparkle();
+        if (Math.random() < 0.3) spawnStardust();
       }
 
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         if (p.type === "spark") {
+          p.vx *= p.drag ?? 0.985;
+          p.vy = p.vy * (p.drag ?? 0.985) + (p.gravity ?? 0.06);
           p.x += p.vx;
           p.y += p.vy;
-          p.vy += mode === "hearts" ? 0 : 0.06;
-          p.alpha -= mode === "hearts" ? 0.006 : 0.014;
+          p.alpha -= p.decay ?? 0.014;
           if (p.alpha <= 0) { particles.splice(i, 1); continue; }
           ctx.save();
           ctx.globalAlpha = p.alpha;
           ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        } else if (p.type === "smoke") {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.size += 0.35;
+          p.alpha -= 0.01;
+          if (p.alpha <= 0) { particles.splice(i, 1); continue; }
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = "#d8cde6";
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
           ctx.fill();
@@ -1051,7 +1227,7 @@ Pandu ❤️`,
         if (!AudioContextClass) return;
         const audioCtx = new AudioContextClass();
         if (audioCtx.state === "suspended") audioCtx.resume();
-        const bufferSize = audioCtx.sampleRate * 0.4;
+        const bufferSize = audioCtx.sampleRate * 0.45;
         const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
         const data = buffer.getChannelData(0);
         for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
@@ -1061,12 +1237,12 @@ Pandu ❤️`,
 
         const filter = audioCtx.createBiquadFilter();
         filter.type = "lowpass";
-        filter.frequency.setValueAtTime(900, audioCtx.currentTime);
-        filter.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.4);
+        filter.frequency.setValueAtTime(950, audioCtx.currentTime);
+        filter.frequency.exponentialRampToValueAtTime(90, audioCtx.currentTime + 0.45);
 
         const gain = audioCtx.createGain();
         gain.gain.setValueAtTime(0.5, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.45);
 
         noise.connect(filter);
         filter.connect(gain);
@@ -1096,21 +1272,25 @@ Pandu ❤️`,
       r.classList.add("lighting");
 
       setTimeout(() => {
-        r.classList.remove("lighting");
-        r.classList.add("launching");
-      }, 650);
-
-      setTimeout(() => {
         const rect = r.getBoundingClientRect();
-        r.classList.add("exploded");
-        spawnFirework(rect.left + rect.width / 2, Math.max(rect.top, canvas.height * 0.24));
-        playBlastSound();
+        r.classList.remove("lighting");
+        r.classList.add("launched");
 
-        const msg = SITE_DATA.rocketMessages[index] || "✨ Happy New Year! ✨";
-        showRocketMessage(msg, 1250, () => {
-          runRocketSequence(index + 1);
-        });
-      }, 1700);
+        const drifts = [0.6, -0.5, 0.1];
+        const targetHeights = [0.28, 0.24, 0.22];
+        launchNaturalRocket(
+          rect.left + rect.width / 2,
+          rect.top + 12,
+          canvas.height * targetHeights[index],
+          drifts[index],
+          () => {
+            const msg = SITE_DATA.rocketMessages[index] || "✨ Happy New Year! ✨";
+            showRocketMessage(msg, 1250, () => {
+              runRocketSequence(index + 1);
+            });
+          }
+        );
+      }, 650);
     }
 
     function startExperience() {
@@ -1123,7 +1303,7 @@ Pandu ❤️`,
 
       for (let i = 0; i < 3; i++) {
         const r = document.getElementById(`rocket-${i}`);
-        r.classList.remove("lighting", "launching", "exploded");
+        r.classList.remove("lighting", "launched");
       }
       document.getElementById("launchpad").classList.add("visible");
 
@@ -1143,10 +1323,13 @@ Pandu ❤️`,
       if (num === 6) {
         particles = [];
         mode = "hearts";
+        document.getElementById("greeting-card").classList.remove("open");
+        document.getElementById("card-hint").textContent = "Tap the greeting card to open it 💌";
       }
       if (num === 1) {
         mode = "idle";
         particles = [];
+        flyingRockets = [];
         experienceStarted = false;
         document.getElementById("launchpad").classList.remove("visible");
         document.getElementById("p1-kicker").style.visibility = "visible";
