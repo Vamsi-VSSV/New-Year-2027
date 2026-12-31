@@ -92,7 +92,7 @@
     }
 
     /* =====================================================================
-       PAGE 1: REALISTIC VISIBLE LAUNCHPAD & 3 ROCKETS
+       PAGE 1: REALISTIC VISIBLE LAUNCHPAD & 3 ROCKETS WITH BOTTOM-TO-TOP FUSE
        ===================================================================== */
     #launchpad {
       position: fixed;
@@ -110,7 +110,6 @@
     }
     #launchpad.visible { display: flex; }
 
-    /* Wooden stand / bottle base */
     #launchpad::before {
       content: "";
       position: absolute;
@@ -183,25 +182,60 @@
       background: linear-gradient(180deg, #9c6b3b, #4a2e14);
       border-radius: 2px;
     }
-    .rocket-fuse-glow {
+
+    /* Visible vertical fuse cord from bottom to rocket base */
+    .rocket-fuse-track {
       position: absolute;
-      bottom: 48px;
+      bottom: 0;
       left: 50%;
       transform: translateX(-50%);
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #fff 0%, #ffea00 40%, #ff5722 75%, transparent 100%);
-      opacity: 0;
-      box-shadow: 0 0 24px #ff9800, 0 0 42px #ff3d00;
+      width: 3px;
+      height: 60px;
+      background: #4e342e;
+      border-radius: 2px;
+      z-index: 2;
     }
-    .rocket-unit.lighting .rocket-fuse-glow {
+    .rocket-fuse-burn {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 0%;
+      background: linear-gradient(180deg, #fff59d, #ff9800, #ff3d00);
+      border-radius: 2px;
+      box-shadow: 0 0 10px #ff9800;
+    }
+    .rocket-fuse-spark {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translate(-50%, 50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, #ffea00 40%, #ff5722 75%, transparent 100%);
+      box-shadow: 0 0 18px #ff9800, 0 0 32px #ff3d00;
+      opacity: 0;
+    }
+
+    .rocket-unit.lighting .rocket-fuse-spark {
       opacity: 1;
-      animation: fuseFlicker 0.08s infinite alternate;
+      animation: burnSparkUp 1.1s linear forwards, fuseFlicker 0.08s infinite alternate;
+    }
+    .rocket-unit.lighting .rocket-fuse-burn {
+      animation: burnTrailUp 1.1s linear forwards;
+    }
+    @keyframes burnSparkUp {
+      from { bottom: 0%; }
+      to   { bottom: 100%; }
+    }
+    @keyframes burnTrailUp {
+      from { height: 0%; }
+      to   { height: 100%; }
     }
     @keyframes fuseFlicker {
-      from { transform: translateX(-50%) scale(0.8); }
-      to { transform: translateX(-50%) scale(1.45); }
+      from { transform: translate(-50%, 50%) scale(0.85); }
+      to   { transform: translate(-50%, 50%) scale(1.4); }
     }
 
     /* Rocket Sky Message Overlay */
@@ -488,7 +522,6 @@
       .greeting-card.open .card-inside-right { opacity: 1; }
     }
 
-    /* Fold crease in the center */
     .card-spine {
       position: absolute;
       top: 0;
@@ -501,7 +534,6 @@
       pointer-events: none;
     }
 
-    /* Cream textured inside pages */
     .card-inside {
       padding: 2.6rem 2rem;
       background:
@@ -531,7 +563,6 @@
       pointer-events: none;
     }
 
-    /* Front Cover (swings open on click) */
     .card-cover {
       position: absolute;
       inset: 0;
@@ -615,7 +646,6 @@
     }
     @keyframes shimmer { to { background-position: 240% center; } }
 
-    /* Inside Left Styling */
     .inside-tag {
       font-family: 'Cinzel', serif;
       font-size: 0.72rem;
@@ -651,7 +681,6 @@
       letter-spacing: 8px;
     }
 
-    /* Inside Right Styling */
     .mini-stats-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -712,25 +741,34 @@
 
   <canvas id="fx-canvas"></canvas>
 
-  <!-- Visible Launchpad with 3 Real Rockets -->
+  <!-- Visible Launchpad with 3 Real Rockets & Bottom-to-Top Fuse -->
   <div id="launchpad">
     <div id="rocket-0" class="rocket-unit">
       <div class="rocket-cone"></div>
       <div class="rocket-body"></div>
       <div class="rocket-stick"></div>
-      <div class="rocket-fuse-glow"></div>
+      <div class="rocket-fuse-track">
+        <div class="rocket-fuse-burn"></div>
+        <div class="rocket-fuse-spark"></div>
+      </div>
     </div>
     <div id="rocket-1" class="rocket-unit">
       <div class="rocket-cone"></div>
       <div class="rocket-body"></div>
       <div class="rocket-stick"></div>
-      <div class="rocket-fuse-glow"></div>
+      <div class="rocket-fuse-track">
+        <div class="rocket-fuse-burn"></div>
+        <div class="rocket-fuse-spark"></div>
+      </div>
     </div>
     <div id="rocket-2" class="rocket-unit">
       <div class="rocket-cone"></div>
       <div class="rocket-body"></div>
       <div class="rocket-stick"></div>
-      <div class="rocket-fuse-glow"></div>
+      <div class="rocket-fuse-track">
+        <div class="rocket-fuse-burn"></div>
+        <div class="rocket-fuse-spark"></div>
+      </div>
     </div>
   </div>
 
@@ -1006,7 +1044,6 @@ Pandu ❤️`,
       canvas.height = window.innerHeight;
     }
 
-    // Natural physics-based rising rocket with curved arc, smoke trail, and embers
     function launchNaturalRocket(startX, startY, targetY, driftX, onExplode) {
       flyingRockets.push({
         x: startX,
@@ -1026,7 +1063,6 @@ Pandu ❤️`,
       ];
       const colors = palettes[Math.floor(Math.random() * palettes.length)];
 
-      // Outer starburst
       for (let i = 0; i < 110; i++) {
         const angle = (Math.PI * 2 * i) / 110 + (Math.random() - 0.5) * 0.08;
         const speed = Math.random() * 6.5 + 1.8;
@@ -1043,7 +1079,6 @@ Pandu ❤️`,
           size: Math.random() * 2.8 + 1.6
         });
       }
-      // Inner glittering core
       for (let i = 0; i < 40; i++) {
         const angle = Math.random() * Math.PI * 2;
         const speed = Math.random() * 2.8 + 0.6;
@@ -1110,14 +1145,12 @@ Pandu ❤️`,
       if (!ctx || !canvas) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Update natural rising rockets
       for (let i = flyingRockets.length - 1; i >= 0; i--) {
         const r = flyingRockets[i];
         r.x += r.vx;
         r.y += r.vy;
-        r.vy += 0.11; // natural gravity slowing the ascent
+        r.vy += 0.11;
 
-        // Glowing rocket head
         ctx.save();
         ctx.fillStyle = "#fff7d1";
         ctx.shadowBlur = 18;
@@ -1127,7 +1160,6 @@ Pandu ❤️`,
         ctx.fill();
         ctx.restore();
 
-        // Trailing ember sparks & smoke puffs
         for (let t = 0; t < 3; t++) {
           particles.push({
             type: "spark",
@@ -1271,6 +1303,7 @@ Pandu ❤️`,
       const r = document.getElementById(`rocket-${index}`);
       r.classList.add("lighting");
 
+      // Wait 1.15s for the fuse spark to travel from bottom -> rocket base, then launch
       setTimeout(() => {
         const rect = r.getBoundingClientRect();
         r.classList.remove("lighting");
@@ -1290,7 +1323,7 @@ Pandu ❤️`,
             });
           }
         );
-      }, 650);
+      }, 1150);
     }
 
     function startExperience() {
